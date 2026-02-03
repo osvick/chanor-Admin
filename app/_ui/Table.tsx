@@ -44,18 +44,20 @@ export default function Table({
   showRowActions = true,
 }: TableProps) {
   const [openRowId, setOpenRowId] = useState<number | string | null>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+  
+  // ✅ FIXED: Correct type and location for the Ref
+  const menuRef = useRef<HTMLTableDataCellElement | null>(null);
 
-  // Close menu on outside click
-  // useEffect(() => {
-  //   function handleClickOutside(event: MouseEvent) {
-  //     if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-  //       setOpenRowId(null);
-  //     }
-  //   }
-  //   document.addEventListener("mousedown", handleClickOutside);
-  //   return () => document.removeEventListener("mousedown", handleClickOutside);
-  // }, []);
+  // Optional: Uncomment this to enable clicking outside to close
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setOpenRowId(null);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <div className={`overflow-x-auto ${className}`}>
@@ -84,20 +86,24 @@ export default function Table({
                   {col.render ? col.render(row.data) : row.data[col.key]}
                 </td>
               ))}
+              
               {showRowActions && (
-                <td className={cellClassName} ref={menuRef}>
+                <td 
+                  className={cellClassName} 
+                  // ✅ FIXED: Assigned to the correct element type
+                  ref={openRowId === row.id ? menuRef : null}
+                >
                   <div className="relative">
                     <button
+                      type="button"
                       className="p-1 hover:bg-neutral-100 rounded-full cursor-pointer"
-                      onClick={() =>
-                        setOpenRowId(openRowId === row.id ? null : row.id)
-                      }
+                      onClick={() => setOpenRowId(openRowId === row.id ? null : row.id)}
                     >
                       <MoreHorizontal size={16} />
                     </button>
 
                     {menus && openRowId === row.id && (
-                      <div className="absolute right-20 mt-2 w-40 bg-white rounded shadow-lg z-10">
+                      <div className="absolute right-0 mt-2 w-40 bg-white rounded shadow-lg z-50 border border-neutral-100">
                         {menus.map((menu) => (
                           <button
                             key={menu.label}
@@ -108,13 +114,9 @@ export default function Table({
                             }}
                           >
                             {menu?.icon}
-                            {menu.label.toLowerCase() === "see details" &&
-                              !menu.icon && <Eye className="w-4 h-4" />}
-                            {menu.label.toLowerCase() === "edit" &&
-                              !menu.icon && <Pencil className="w-4 h-4" />}
-                            {menu.label.toLowerCase() === "delete" &&
-                              !menu.icon && <Trash2 className="w-4 h-4" />}
-
+                            {menu.label.toLowerCase() === "see details" && !menu.icon && <Eye className="w-4 h-4" />}
+                            {menu.label.toLowerCase() === "edit" && !menu.icon && <Pencil className="w-4 h-4" />}
+                            {menu.label.toLowerCase() === "delete" && !menu.icon && <Trash2 className="w-4 h-4" />}
                             {menu.label}
                           </button>
                         ))}

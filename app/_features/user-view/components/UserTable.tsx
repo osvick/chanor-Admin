@@ -1,159 +1,67 @@
 "use client";
+
 import Status from "@/app/_ui/Status";
 import Table from "@/app/_ui/Table";
 import { useRouter } from "next/navigation";
+import type { User } from "../types"; // Import the interface we discussed
 
-export default function UserTable() {
+export interface UserTableProps {
+  users: User[];
+  totalUsers?: number;
+  activeUsers?: number;
+}
+
+export default function UserTable({
+  users,
+  totalUsers,
+  activeUsers,
+}: UserTableProps) {
   const router = useRouter();
+
+  // The 'key' here must exist inside the 'data' object in the rows mapping below
   const columns = [
     { key: "userId", label: "User ID" },
     { key: "name", label: "Name" },
     { key: "email", label: "Email" },
-    { key: "joinedDate", label: "Joined Date" },
-    { key: "lastActive", label: "Last Active" },
+    { key: "phone", label: "Phone" },
+    { key: "dateRegistered", label: "Joined Date" },
     { key: "accountStatus", label: "Account Status" },
   ];
 
-  const rows = [
-    {
-      id: 1,
-      data: {
-        userId: "U-2301",
-        name: "David Ola",
-        email: "David@example.com",
-        joinedDate: "2025(2 month ago)",
-        lastActive: "2 hour ago",
-        accountStatus: (
-          <Status label="active" appearance="subtle" showDot={true} />
-        ),
-      },
+  const rows = users.map((user) => ({
+    id: user.userId, // Using userId as the unique row ID
+    data: {
+      // These keys match the columns 'key' values above
+      userId: user.userId,
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
+      dateRegistered: user.dateRegistered,
+      accountStatus: (
+        <Status 
+          label={user.accountStatus} 
+          appearance="subtle" 
+          showDot 
+        />
+      ),
     },
-    {
-      id: 2,
-      data: {
-        userId: "U-2301",
-        name: "David Ola",
-        email: "David@example.com",
-        joinedDate: "2025(2 month ago)",
-        lastActive: "2 hour ago",
-        accountStatus: (
-          <Status label="active" appearance="subtle" showDot={true} />
-        ),
-      },
-    },
-    {
-      id: 3,
-      data: {
-        userId: "U-2301",
-        name: "David Ola",
-        email: "David@example.com",
-        joinedDate: "2025(2 month ago)",
-        lastActive: "2 hour ago",
-        accountStatus: (
-          <Status label="active" appearance="subtle" showDot={true} />
-        ),
-      },
-    },
-    {
-      id: 4,
-      data: {
-        userId: "U-2301",
-        name: "David Ola",
-        email: "David@example.com",
-        joinedDate: "2025(2 month ago)",
-        lastActive: "2 hour ago",
-        accountStatus: (
-          <Status label="active" appearance="subtle" showDot={true} />
-        ),
-      },
-    },
-    {
-      id: 5,
-      data: {
-        userId: "U-2301",
-        name: "David Ola",
-        email: "David@example.com",
-        joinedDate: "2025(2 month ago)",
-        lastActive: "2 hour ago",
-        accountStatus: (
-          <Status label="active" appearance="subtle" showDot={true} />
-        ),
-      },
-    },
-    {
-      id: 6,
-      data: {
-        userId: "U-2301",
-        name: "David Ola",
-        email: "David@example.com",
-        joinedDate: "2025(2 month ago)",
-        lastActive: "2 hour ago",
-        accountStatus: (
-          <Status label="active" appearance="subtle" showDot={true} />
-        ),
-      },
-    },
-    {
-      id: 7,
-      data: {
-        userId: "U-2301",
-        name: "David Ola",
-        email: "David@example.com",
-        joinedDate: "2025(2 month ago)",
-        lastActive: "2 hour ago",
-        accountStatus: (
-          <Status label="active" appearance="subtle" showDot={true} />
-        ),
-      },
-    },
-    {
-      id: 8,
-      data: {
-        userId: "U-2301",
-        name: "David Ola",
-        email: "David@example.com",
-        joinedDate: "2025(2 month ago)",
-        lastActive: "2 hour ago",
-        accountStatus: (
-          <Status label="active" appearance="subtle" showDot={true} />
-        ),
-      },
-    },
-    {
-      id: 9,
-      data: {
-        userId: "U-2301",
-        name: "David Ola",
-        email: "David@example.com",
-        joinedDate: "2025(2 month ago)",
-        lastActive: "2 hour ago",
-        accountStatus: (
-          <Status label="active" appearance="subtle" showDot={true} />
-        ),
-      },
-    },
-    {
-      id: 10,
-      data: {
-        userId: "U-2301",
-        name: "David Ola",
-        email: "David@example.com",
-        joinedDate: "2025(2 month ago)",
-        lastActive: "2 hour ago",
-        accountStatus: (
-          <Status label="active" appearance="subtle" showDot={true} />
-        ),
-      },
-    },
-  ];
+  }));
 
   const viewUser = (id: string) => {
-    console.log(id);
     router.push(`/dashboard/${id}`);
   };
 
   return (
     <div>
+      <div className="mb-4 text-sm text-gray-500">
+        {typeof totalUsers === "number" && (
+          <span>Total Users: {totalUsers}</span>
+        )}
+        {typeof activeUsers === "number" && (
+          <span className="ml-4">Active Users: {activeUsers}</span>
+        )}
+      </div>
+
       <Table
         columns={columns}
         rows={rows}
@@ -163,11 +71,13 @@ export default function UserTable() {
             onClick: (row) => viewUser(row.userId),
           },
           {
-            // icon: <Copy className="w-4 h-4" />,
-            onClick: (row) => console.log("Edit", row),
             label: "Edit",
+            onClick: (row) => console.log("Edit", row),
           },
-          { label: "Delete", },
+          {
+            label: "Delete",
+            onClick: (row) => console.log("Delete", row),
+          },
         ]}
       />
     </div>

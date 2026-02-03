@@ -1,24 +1,21 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+// import { Poppins } from "next/font/google"; // ❌ Comment this out for now
 import "./globals.css";
 import { Bounce, ToastContainer } from "react-toastify";
 import "react-datepicker/dist/react-datepicker.css";
 
-import {
-  ClerkProvider,
-  SignInButton,
-  SignUpButton,
-  SignedIn,
-  SignedOut,
-  UserButton,
-} from "@clerk/nextjs";
+import QueryProvider from "./providers/QueryProvider";
+import { ClerkProvider } from "@clerk/nextjs";
 
+// ❌ Temporarily commented out to avoid network timeouts during build
+/*
 const poppins = Poppins({
   variable: "--font-poppins",
   weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
   display: "swap",
 });
+*/
 
 export const metadata: Metadata = {
   title: "Raba Admin",
@@ -27,14 +24,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <ClerkProvider>
       <html lang="en">
-        <body className={`${poppins.className} antialiased`}>
-          <main>{children}</main>
+        {/* ✅ Replaced poppins.className with a system font stack */}
+        <body className="font-sans antialiased">
+          <QueryProvider>
+            <main>{children}</main>
+          </QueryProvider>
+
           <ToastContainer
             position="top-left"
             autoClose={5000}
