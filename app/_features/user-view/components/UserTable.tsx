@@ -5,20 +5,6 @@ import Table from "@/app/_ui/Table";
 import { useRouter } from "next/navigation";
 import type { User } from "../types"; // Import the interface we discussed
 
-<<<<<<< HEAD
-type UserTableRow = {
-  userId: string;
-  name: string;
-  email: string;
-  joinedDate: string;
-  lastActive: string;
-  accountStatus: React.ReactNode;
-};
-
-export default function UserTable() {
-  const router = useRouter();
-  const columns: Array<{ key: keyof UserTableRow; label: string }> = [
-=======
 export interface UserTableProps {
   users: User[];
   totalUsers?: number;
@@ -34,7 +20,6 @@ export default function UserTable({
 
   // The 'key' here must exist inside the 'data' object in the rows mapping below
   const columns = [
->>>>>>> feature/api
     { key: "userId", label: "User ID" },
     { key: "name", label: "Name" },
     { key: "email", label: "Email" },
@@ -93,10 +78,6 @@ export default function UserTable({
             label: "Delete",
             onClick: (row) => console.log("Delete", row),
           },
-<<<<<<< HEAD
-          { label: "Delete" },
-=======
->>>>>>> feature/api
         ]}
       />
     </div>

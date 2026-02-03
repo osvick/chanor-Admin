@@ -1,29 +1,8 @@
-import type { Metadata } from "next";
-// import { Poppins } from "next/font/google"; // ❌ Comment this out for now
-import "./globals.css";
-import { Bounce, ToastContainer } from "react-toastify";
-import "react-datepicker/dist/react-datepicker.css";
-<<<<<<< HEAD
-=======
-
-import QueryProvider from "./providers/QueryProvider";
->>>>>>> feature/api
 import { ClerkProvider } from "@clerk/nextjs";
-
-// ❌ Temporarily commented out to avoid network timeouts during build
-/*
-const poppins = Poppins({
-  variable: "--font-poppins",
-  weight: ["300", "400", "500", "600", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
-*/
-
-export const metadata: Metadata = {
-  title: "Chanor Admin",
-  description: "Chanor admin dashboard - for analytics, monitoring and support",
-};
+import QueryProvider from "@/app/providers/QueryProvider";
+import { ToastContainer, Bounce } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import "./globals.css"; // Make sure your styles are here
 
 export default function RootLayout({
   children,
@@ -33,25 +12,11 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en">
-        {/* ✅ Replaced poppins.className with a system font stack */}
         <body className="font-sans antialiased">
           <QueryProvider>
-            <main>{children}</main>
+            {children}
           </QueryProvider>
-
-          <ToastContainer
-            position="top-left"
-            autoClose={5000}
-            hideProgressBar
-            newestOnTop={false}
-            closeOnClick={false}
-            rtl={false}
-            pauseOnFocusLoss
-            draggable
-            pauseOnHover
-            theme="light"
-            transition={Bounce}
-          />
+          <ToastContainer transition={Bounce} />
         </body>
       </html>
     </ClerkProvider>

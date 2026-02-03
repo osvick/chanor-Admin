@@ -2,19 +2,6 @@
 
 import { useState } from "react";
 import Tabs from "../_ui/Tabs";
-<<<<<<< HEAD
-import Transaction from "../_features/transaction/_components/Transaction";
-import WalletAndBalance from "../_features/wallet/_components/WalletAndBalance";
-import SecurityOverview from "../_features/security/_components/SecurityOverview";
-import { useTransactionViewStore } from "../_store/useTransactionViewStore";
-import UserView from "../_features/user-view/components/UserView";
-
-export default function Page() {
-  const { showAllTransactions } = useTransactionViewStore();
-  const [activeTab, setActiveTab] = useState("Transaction");
-  const tabs = [
-    { key: "Transaction", label: "Transaction", content: <Transaction /> },
-=======
 import WalletAndBalance from "../_features/wallet/_components/WalletAndBalance";
 import SecurityOverview from "../_features/security/_components/SecurityOverview";
 import { useTransactionViewStore } from "../_store/useTransactionViewStore";
@@ -77,15 +64,11 @@ export default function DashboardClient() {
       content: <SettlementView />,
     },
 
->>>>>>> feature/api
     {
       key: "Wallet & Balance",
       label: "Wallet & Balance",
       content: <WalletAndBalance />,
     },
-<<<<<<< HEAD
-    { key: "User View", label: "User View", content: <UserView /> },
-=======
     {
       key: "User View",
       label: "User View",
@@ -106,7 +89,6 @@ export default function DashboardClient() {
         />
       ),
     },
->>>>>>> feature/api
     {
       key: "Security Overview",
       label: "Security Overview",
@@ -116,18 +98,10 @@ export default function DashboardClient() {
 
   return (
     <div>
-<<<<<<< HEAD
-      <h2 className="text-[32px] text-neutral-black -leading-[0.33px] font-bold">
-        {activeTab === "Transaction" && !showAllTransactions ? "Overview" : ""}
-        {activeTab === "Wallet & Balance" && !showAllTransactions
-          ? "Wallet & Balance"
-          : ""}
-=======
       <h2 className="text-[32px] font-bold">
         {activeTab === "Transaction" && !showAllTransactions && "Overview"}
         {activeTab === "Wallet & Balance" && "Wallet & Balance"}
         {activeTab === "Settlement" && "Settlement Records"} 
->>>>>>> feature/api
         {showAllTransactions && "Transaction"}
       </h2>
 

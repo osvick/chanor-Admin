@@ -1,19 +1,16 @@
-import Header from "../_components/Header";
-import Sidebar from "../_components/Sidebar";
+import React from "react";
 
-export default function DahboardLayout({
+export default function DashboardLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <>
-      <Sidebar />
-
-      <div className="ml-[280px] flex flex-col h-screen bg-[#F9FAFB]">
-        <Header />
-        <main className="flex-1 overflow-auto md:p-8 px-4">{children}</main>
-      </div>
-    </>
+    <div className="flex min-h-screen">
+      {/* If you have a Sidebar, put it here */}
+      <main className="flex-1">
+        {children}
+      </main>
+    </div>
   );
 }
