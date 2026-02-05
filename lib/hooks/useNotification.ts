@@ -1,15 +1,11 @@
-// app/_features/notifications/hooks/useNotifications.ts
-import { useQuery } from "@tanstack/react-query";
-import type { NotificationsResponse } from "../../app/_features/notifications/types";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
+import { getNotifications } from "../api/notifications"; // ✅ Import the correct name
 
-export function useNotifications(page: number = 1) {
-  return useQuery<NotificationsResponse>({
-    queryKey: ["notifications", page],
-    queryFn: async () => {
-      const res = await fetch(`/api/general/notifications?page=${page}`);
-      if (!res.ok) throw new Error("Failed to fetch notifications");
-      return res.json();
-    },
-    placeholderData: (previousData) => previousData,
+export const useNotifications = (limit = 10) => {
+  return useQuery({
+    queryKey: ["notifications", limit],
+    // ✅ Use the imported function here
+    queryFn: () => getNotifications(limit), 
+    placeholderData: keepPreviousData,
   });
-}
+};

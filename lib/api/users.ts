@@ -17,7 +17,8 @@ export function getUsersAnalytics(params: {
     ...(search ? { search } : {}),
   });
 
-  return apiFetch<UsersResponse>(   // ✅ generic provided
-    `/api/analytics/users?${qs.toString()}`
+  // ✅ UPDATED PATH
+  return apiFetch<UsersResponse>(
+    `/api/supervisors/analytics/users?${qs}`
   );
 }

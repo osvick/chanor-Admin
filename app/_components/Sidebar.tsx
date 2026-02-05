@@ -6,6 +6,7 @@ import {
   Headphones,
   Mic,
   Users,
+  UserCheck, // Added for a distinct Customer icon
   CreditCard,
   Settings,
   LogOut,
@@ -17,6 +18,7 @@ import { SignOutButton } from "@clerk/nextjs";
 export default function Sidebar() {
   const PrimaryNavLinks = [
     { label: "Overview", to: "/dashboard", icon: <Home /> },
+    { label: "Customers", to: "/dashboard/customers", icon: <UserCheck /> }, // 🆕 Added Customers
     { label: "Dispute", to: "/dashboard/dispute", icon: <AlertTriangle /> },
     { label: "Support", to: "/dashboard/support", icon: <Headphones /> },
     {
@@ -30,7 +32,6 @@ export default function Sidebar() {
 
   const SecondaryNavLinks = [
     { label: "Settings", to: "/dashboard/settings", icon: <Settings /> },
-    // { label: "Sign Out", to: "/dashboard/setting", icon: <LogOut /> },
   ];
 
   return (
@@ -45,32 +46,32 @@ export default function Sidebar() {
         />
       </div>
 
-      <nav className="flex-1 flex flex-col justify-between">
+      <nav className="flex-1 flex flex-col justify-between mt-8">
         <ul className="space-y-2">
           {PrimaryNavLinks.map(({ label, to, icon }) => (
             <SidebarLink key={to} to={to} label={label} icon={icon} />
           ))}
         </ul>
 
-        <hr className="border-t border-white my-6" />
+        <div>
+          <hr className="border-t border-white/20 my-6 mx-6" />
 
-        <div className="flex flex-col justify-between mb-6">
-          <ul className="space-y-2">
-            {SecondaryNavLinks.map(({ label, to, icon }) => (
-              <SidebarLink key={to} to={to} label={label} icon={icon} />
-            ))}
+          <div className="flex flex-col justify-between mb-6">
+            <ul className="space-y-2">
+              {SecondaryNavLinks.map(({ label, to, icon }) => (
+                <SidebarLink key={to} to={to} label={label} icon={icon} />
+              ))}
 
-            {/* CLERK SIGN OUT BUTTON */}
-            <li className="px-8 mt-24">
-              <SignOutButton>
-                <button className="flex items-center gap-3 w-full text-white hover:text-white/80 transition-colors py-3 cursor-pointer">
-                  <LogOut size={20} />
-                  <span className="text-xl font-medium tracking-[-0.33px]">Sign Out</span>
-                </button>
-              </SignOutButton>
-            </li>
-
-          </ul>
+              <li className="px-8 mt-24">
+                <SignOutButton>
+                  <button className="flex items-center gap-3 w-full text-white hover:text-white/80 transition-colors py-3 cursor-pointer">
+                    <LogOut size={20} />
+                    <span className="text-xl font-medium tracking-[-0.33px]">Sign Out</span>
+                  </button>
+                </SignOutButton>
+              </li>
+            </ul>
+          </div>
         </div>
       </nav>
     </aside>

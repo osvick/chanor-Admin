@@ -8,8 +8,8 @@ export function getTransactions(params: {
 }) {
   const { period, page, limit } = params;
 
-  // ✅ Pass the interface as a Generic to apiFetch
+  // ✅ UPDATED PATH
   return apiFetch<TransactionsResponse>(
-    `/api/transactions?period=${period}&page=${page}&limit=${limit}`
+    `/api/supervisors/transactions?period=${period}&page=${page}&limit=${limit}`
   );
 }

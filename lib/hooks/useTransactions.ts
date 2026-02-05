@@ -4,15 +4,16 @@ import type { TransactionsResponse } from "@/app/_features/transaction/type";
 import type { Period } from "@/lib/types/period";
 
 export function useTransactions(
-  period: Period, 
-  page: number, 
+  period: Period,
+  page: number,
   limit = 10
 ) {
   return useQuery<TransactionsResponse>({
     queryKey: ["transactions", period, page, limit],
 
-    queryFn: () => getTransactions({ period, page, limit }) as Promise<TransactionsResponse>,
+    queryFn: () =>
+      getTransactions({ period, page, limit }),
 
-    placeholderData: (previousData) => previousData,
+    placeholderData: (prev) => prev,
   });
 }

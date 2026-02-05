@@ -1,31 +1,39 @@
 "use client";
 
+import { useTransactions } from "@/lib/hooks/useTransactions";
 import TransactionTable from "./TransactionTable";
 import LoadingState from "@/app/_ui/LoadingState";
 import EmptyState from "@/app/_ui/EmptyState";
 import ErrorState from "@/app/_ui/ErrorState";
-import type { TransactionsResponse } from "../type";
+import type { Period } from "@/lib/types/period";
 
 export interface TransactionViewProps {
-  data?: TransactionsResponse | null;
-  isLoading: boolean;
-  isError: boolean;
+  period: Period;
   page: number;
+  limit?: number;
   onPageChange: (page: number) => void;
 }
 
 export default function TransactionView({
-  data,
-  isLoading,
-  isError,
+  period,
   page,
+  limit = 10,
   onPageChange,
 }: TransactionViewProps) {
-  if (isLoading) return <LoadingState message="Loading transactions…" />;
-  if (isError) return <ErrorState message="Failed to load transactions" />;
+  const { data, isLoading, isError } = useTransactions(
+    period,
+    page,
+    limit
+  );
 
-  // ✅ FIX: Added ?. before .length
-  // Also checking if data.transactions exists at all
+  if (isLoading) {
+    return <LoadingState message="Loading transactions…" />;
+  }
+
+  if (isError) {
+    return <ErrorState message="Failed to load transactions" />;
+  }
+
   if (!data?.transactions || data.transactions.length === 0) {
     return <EmptyState message="No transactions available" />;
   }

@@ -1,132 +1,82 @@
-"use client";
-import { ReactNode, useState, useRef } from "react";
-import { Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import React from "react";
 
-interface TableColumn<TData> {
-  key: keyof TData;
-  label: string | ReactNode;
-  render?: (rowData: TData) => ReactNode;
-  className?: string;
-}
-
-interface MenuItem<TData> {
-  icon?: ReactNode;
+export interface TableMenu<T> {
   label: string;
-  onClick?: (rowData: TData) => void;
+  onClick: (row: T) => void;
 }
 
-interface TableRow<TData> {
-  id: string | number;
-  data: TData;
+export interface TableColumn<T> {
+  key: string;
+  label: string;
+  render?: (row: T) => React.ReactNode;
 }
 
-interface TableProps<TData> {
-  columns: TableColumn<TData>[];
-  rows: TableRow<TData>[];
-  menus?: MenuItem<TData>[];
-  className?: string;
-  tableClassName?: string;
-  headerClassName?: string;
-  rowClassName?: string;
-  cellClassName?: string;
-  showRowActions?: boolean;
+export interface TableRow<T> {
+  id: string;
+  data: T;
 }
 
-export default function Table<TData extends Record<string, unknown>>({
-  columns,
-  rows,
-  menus,
-  className = "",
-  tableClassName = "min-w-full border-collapse",
-  headerClassName = "bg-white-pure",
-  rowClassName = "text-neutral-600 text-xs border-b border-b-neutral-250 hover:bg-white-pure",
-  cellClassName = "p-4 text-sm -tracking-[0.25px] text-neutral-600 text-left",
-  showRowActions = true,
-}: TableProps<TData>) {
-  const [openRowId, setOpenRowId] = useState<number | string | null>(null);
-  
-  // ✅ FIXED: Correct type and location for the Ref
-  const menuRef = useRef<HTMLTableDataCellElement | null>(null);
+interface TableProps<T> {
+  columns: TableColumn<T>[];
+  rows: TableRow<T>[];
+  onRowClick?: (id: string) => void;
+  menus?: TableMenu<T>[];
+}
 
-  // Optional: Uncomment this to enable clicking outside to close
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setOpenRowId(null);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
+export default function Table<T>({ 
+  columns, 
+  rows, 
+  onRowClick, 
+  menus 
+}: TableProps<T>) {
   return (
-    <div className={`overflow-x-auto ${className}`}>
-      <table className={tableClassName}>
-        <thead className={headerClassName}>
-          <tr>
+    <div className="w-full overflow-x-auto rounded-xl border border-gray-100 shadow-sm">
+      <table className="w-full text-left border-collapse min-w-[800px]">
+        <thead>
+          <tr className="bg-gray-50/80 border-b border-gray-100">
             {columns.map((col) => (
-              <th
-                key={String(col.key)}
-                className={`${cellClassName} ${col.className || ""}`}
+              <th 
+                key={col.key} 
+                className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"
               >
                 {col.label}
               </th>
             ))}
-            {showRowActions && <th className={cellClassName}>Actions</th>}
+            {menus && menus.length > 0 && (
+              <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">
+                Actions
+              </th>
+            )}
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-gray-50 bg-white">
           {rows.map((row) => (
-            <tr key={row.id} className={rowClassName}>
+            <tr 
+              key={row.id} 
+              onClick={() => onRowClick?.(row.id)}
+              className="hover:bg-blue-50/30 transition-colors cursor-pointer group"
+            >
               {columns.map((col) => (
-                <td
-                  key={String(col.key)}
-                  className={`${cellClassName} ${col.className || ""}`}
+                <td 
+                  key={col.key} 
+                  className="px-6 py-4 text-sm text-gray-600 whitespace-nowrap"
                 >
-                  {col.render ? col.render(row.data) : (row.data[col.key] as ReactNode)}
+                  {col.render ? col.render(row.data) : (row.data as any)[col.key]}
                 </td>
               ))}
-              
-              {showRowActions && (
-<<<<<<< HEAD
-                <td className={cellClassName}>
-                  <div className="relative" ref={menuRef}>
-=======
-                <td 
-                  className={cellClassName} 
-                  // ✅ FIXED: Assigned to the correct element type
-                  ref={openRowId === row.id ? menuRef : null}
-                >
-                  <div className="relative">
->>>>>>> feature/api
-                    <button
-                      type="button"
-                      className="p-1 hover:bg-neutral-100 rounded-full cursor-pointer"
-                      onClick={() => setOpenRowId(openRowId === row.id ? null : row.id)}
-                    >
-                      <MoreHorizontal size={16} />
-                    </button>
 
-                    {menus && openRowId === row.id && (
-                      <div className="absolute right-0 mt-2 w-40 bg-white rounded shadow-lg z-50 border border-neutral-100">
-                        {menus.map((menu) => (
-                          <button
-                            key={menu.label}
-                            className="flex items-center gap-2 w-full text-left px-4 py-2 text-sm hover:bg-neutral-100 cursor-pointer"
-                            onClick={() => {
-                              if (menu.onClick) menu.onClick(row.data);
-                              setOpenRowId(null);
-                            }}
-                          >
-                            {menu?.icon}
-                            {menu.label.toLowerCase() === "see details" && !menu.icon && <Eye className="w-4 h-4" />}
-                            {menu.label.toLowerCase() === "edit" && !menu.icon && <Pencil className="w-4 h-4" />}
-                            {menu.label.toLowerCase() === "delete" && !menu.icon && <Trash2 className="w-4 h-4" />}
-                            {menu.label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+              {menus && menus.length > 0 && (
+                <td className="px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
+                  <div className="flex justify-end gap-3">
+                    {menus.map((menu, index) => (
+                      <button
+                        key={index}
+                        onClick={() => menu.onClick(row.data)}
+                        className="text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors"
+                      >
+                        {menu.label}
+                      </button>
+                    ))}
                   </div>
                 </td>
               )}

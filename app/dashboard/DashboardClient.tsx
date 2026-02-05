@@ -8,23 +8,21 @@ import { useTransactionViewStore } from "../_store/useTransactionViewStore";
 
 import UserView from "../_features/user-view/components/UserView";
 import TransactionView from "@/app/_features/transaction/_components/TransactionView";
+import SettlementView from "../_features/settlement/components/settlementView";
 
 import { useUsersAnalytics } from "@/lib/hooks/useUsersAnalytics";
 import { useTransactions } from "@/lib/hooks/useTransactions";
-import SettlementView from "../_features/settlement/components/settlementView";
-import { useCustomers } from "@/lib/hooks/useCustomers";
-
 
 export default function DashboardClient() {
   const { showAllTransactions } = useTransactionViewStore();
-
   const [activeTab, setActiveTab] = useState("Transaction");
 
-  // ✅ pagination + search state (dashboard owns it)
+  // ✅ Keep only Overview states
   const [transactionPage, setTransactionPage] = useState(1);
   const [userPage, setUserPage] = useState(1);
   const [userSearch, setUserSearch] = useState("");
 
+  // ✅ Keep only Overview hooks
   const {
     data: usersData,
     isLoading: usersLoading,
@@ -32,17 +30,12 @@ export default function DashboardClient() {
   } = useUsersAnalytics("month", userPage, 10, userSearch);
 
   const {
-    data: customersData,
-    isLoading: customersLoading,
-    isError: customersError,
-  } = useCustomers(userPage);
-
-  const {
     data: transactionsData,
     isLoading: transactionsLoading,
     isError: transactionsError,
   } = useTransactions("month", transactionPage);
 
+  // ✅ Removed "Customers" from the tabs array
   const tabs = [
     {
       key: "Transaction",
@@ -54,16 +47,15 @@ export default function DashboardClient() {
           isError={transactionsError}
           page={transactionPage}
           onPageChange={setTransactionPage}
+          period="month"
         />
       ),
     },
-
     {
       key: "Settlement",
       label: "Settlement",
       content: <SettlementView />,
     },
-
     {
       key: "Wallet & Balance",
       label: "Wallet & Balance",
@@ -71,19 +63,14 @@ export default function DashboardClient() {
     },
     {
       key: "User View",
-      label: "User View",
+      label: "User Analytics",
       content: (
         <UserView
           data={usersData}
           isLoading={usersLoading}
           isError={usersError}
-          // ✅ ADD THESE THREE PROPS
-          customersData={customersData}
-          customersLoading={customersLoading}
-          customersError={customersError}
-          // -----------------------
           page={userPage}
-          onPageChange={setTransactionPage}
+          onPageChange={setUserPage}
           search={userSearch}
           onSearchChange={setUserSearch}
         />
@@ -97,12 +84,17 @@ export default function DashboardClient() {
   ];
 
   return (
-    <div>
-      <h2 className="text-[32px] font-bold">
-        {activeTab === "Transaction" && !showAllTransactions && "Overview"}
-        {activeTab === "Wallet & Balance" && "Wallet & Balance"}
-        {activeTab === "Settlement" && "Settlement Records"} 
-        {showAllTransactions && "Transaction"}
+    <div className="space-y-6">
+      <h2 className="text-[32px] font-bold text-neutral-black tracking-tight">
+        {showAllTransactions ? "Transaction" : (
+          <>
+            {activeTab === "Transaction" && "Overview"}
+            {activeTab === "Wallet & Balance" && "Wallet & Balance"}
+            {activeTab === "Settlement" && "Settlement Records"}
+            {activeTab === "User View" && "User Analytics"}
+            {activeTab === "Security Overview" && "Security Overview"}
+          </>
+        )}
       </h2>
 
       <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />

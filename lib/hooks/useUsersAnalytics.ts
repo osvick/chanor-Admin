@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getUsersAnalytics } from "@/lib/api/analytics";
+import { getUsersAnalytics } from "@/lib/api/users";
 import type { UsersResponse } from "@/app/_features/user-view/types";
 import type { Period } from "@/lib/types/period";
 

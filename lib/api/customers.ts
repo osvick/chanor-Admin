@@ -13,5 +13,6 @@ export function getCustomers(params: {
     ...(search ? { search } : {}),
   });
 
-  return apiFetch(`/api/customers?${qs.toString()}`);
+  // ✅ UPDATED PATH
+  return apiFetch(`/api/supervisors/customers?${qs}`);
 }
